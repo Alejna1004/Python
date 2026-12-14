@@ -19,3 +19,9 @@ class PersonResponse(BaseModel):
 @app.post("/users/")
 async def create_user(user: User):
     return user
+
+@app.post("/create_person", response_model=PersonResponse)
+async def create_person(person: Person):
+    return {"message": f"Person {
+person.name
+} created with age {person.age}"}
